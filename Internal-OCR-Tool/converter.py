@@ -6,18 +6,23 @@ def process_file(file_path):
     # Convert PDF to images
     images = convert_from_path(file_path)
 
-    # Create a directory to store the extracted text
-    output_dir = "extracted_text"
-    os.makedirs(output_dir, exist_ok=True)
+    # Perform OCR on each image using pytesseract
+    texts = [pytesseract.image_to_string(image) for image in images]
 
-    # Perform OCR on each image
-    for i, image in enumerate(images):
-        # Perform OCR using pytesseract
-        text = pytesseract.image_to_string(image)
+    # Create a new directory for this PDF, so pages of different runs never mix.
+    # Windows drops trailing spaces and dots from folder names.
+    name = os.path.splitext(os.path.basename(file_path))[0].rstrip(" .") or "document"
+    output_dir = os.path.join("extracted_text", name)
+    number = 2
+    while os.path.exists(output_dir):
+        output_dir = os.path.join("extracted_text", f"{name} ({number})")
+        number += 1
+    os.makedirs(output_dir)
 
-        # Save the extracted text to a file
+    # Save the extracted text of each page to a file
+    for i, text in enumerate(texts):
         output_file = os.path.join(output_dir, f"page_{i+1}.txt")
         with open(output_file, "w", encoding="utf-8") as file:
             file.write(text)
 
-    print("OCR completed. Extracted text saved in the 'extracted_text' directory.")
+    print("OCR completed. Extracted text saved in a new folder in the 'extracted_text' directory.")
