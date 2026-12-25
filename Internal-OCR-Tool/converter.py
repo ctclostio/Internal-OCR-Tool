@@ -26,3 +26,4 @@ def process_file(file_path):
             file.write(text)
 
     print("OCR completed. Extracted text saved in a new folder in the 'extracted_text' directory.")
+    return output_dir

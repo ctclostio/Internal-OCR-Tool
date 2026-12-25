@@ -1,6 +1,7 @@
 
+import os
 import tkinter as tk
-from tkinter import filedialog
+from tkinter import filedialog, messagebox
 from tkinter.ttk import *
 import converter
 
@@ -33,7 +34,12 @@ def select_pdf():
         process_button.config(state=tk.NORMAL)  # Enable the process button
 
 def process_pdf():
-    converter.process_file(selected_file)
+    try:
+        output_dir = converter.process_file(selected_file)
+    except Exception as error:
+        messagebox.showerror("OCR failed", str(error) or type(error).__name__)
+        raise  # Tkinter prints the full traceback to the console
+    messagebox.showinfo("OCR completed", f"Extracted text saved in:\n{os.path.abspath(output_dir)}")
 
 # show a label
 label = Label(root, text='No PDF selected')
