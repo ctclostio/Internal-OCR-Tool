@@ -17,7 +17,7 @@ def process_file(file_path):
 
         # Save the extracted text to a file
         output_file = os.path.join(output_dir, f"page_{i+1}.txt")
-        with open(output_file, "w") as file:
+        with open(output_file, "w", encoding="utf-8") as file:
             file.write(text)
 
     print("OCR completed. Extracted text saved in the 'extracted_text' directory.")
