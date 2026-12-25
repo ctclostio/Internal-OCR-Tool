@@ -22,14 +22,17 @@ center_y = int(screen_height/2 - window_height / 2)
 # set the position of the window to the center of the screen
 root.geometry(f'{window_width}x{window_height}+{center_x}+{center_y}')
 
+selected_file = None
+
 def select_pdf():
+    global selected_file
     file_path = filedialog.askopenfilename(filetypes=[("PDF Files", "*.pdf")])
     if file_path:
+        selected_file = file_path
         label.config(text=f"Selected PDF: {file_path}")
         process_button.config(state=tk.NORMAL)  # Enable the process button
 
 def process_pdf():
-    selected_file = label.cget("text").split(": ")[1]
     converter.process_file(selected_file)
 
 # show a label
